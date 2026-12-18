@@ -1,0 +1,97 @@
+@import "tailwindcss";
+
+:root {
+  --warm-ivory: #F8F4EC;
+  --soft-beige: #EDE4D7;
+  --terracotta: #B66B4D;
+  --terracotta-dark: #9B563B;
+  --olive-green: #737B55;
+  --chocolate-brown: #382C25;
+  --cream-white: #FFFDF8;
+  --muted-umber: #6E5D53;
+  --font-cormorant: 'Cormorant Garamond';
+  --font-jakarta: 'Plus Jakarta Sans';
+}
+
+@theme inline {
+  --color-ivory: var(--warm-ivory);
+  --color-beige: var(--soft-beige);
+  --color-terracotta: var(--terracotta);
+  --color-olive: var(--olive-green);
+  --color-chocolate: var(--chocolate-brown);
+  --color-cream: var(--cream-white);
+  --font-serif: var(--font-cormorant), Georgia, serif;
+  --font-sans: var(--font-jakarta), system-ui, sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--warm-ivory);
+  color: var(--chocolate-brown);
+  font-family: var(--font-sans);
+  overflow-x: hidden;
+}
+
+h1, h2, h3, h4, .font-editorial {
+  font-family: var(--font-serif);
+}
+
+/* Marquee Animation */
+@keyframes marquee-scroll {
+  0% {
+    transform: translateX(0%);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-marquee {
+  display: flex;
+  width: max-content;
+  animation: marquee-scroll 34s linear infinite;
+}
+
+.animate-marquee:hover {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-marquee {
+    animation: none;
+  }
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+/* Custom subtle scrollbars */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #F8F4EC;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #CFC2B1;
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #B66B4D;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
